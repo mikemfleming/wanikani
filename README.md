@@ -21,7 +21,7 @@ The GitHub Actions workflow is the only snapshot writer:
 
 1. Add a repository Actions secret named `WANIKANI_API_TOKEN` with your read-only token from https://www.wanikani.com/settings/personal_access_tokens. Leave write permissions unchecked.
 2. Enable Actions and permit workflow writes to repository contents. Branch rules must allow snapshot commits.
-3. Run **Daily kanji snapshot** manually once. It subsequently runs at 12:07 am and 12:07 pm America/Chicago (Central time), automatically following daylight saving time. GitHub schedules can be delayed.
+3. Run **Daily kanji snapshot** manually once. It subsequently runs daily at 12:07 pm America/Chicago (Central time), automatically following daylight saving time. GitHub schedules can be delayed.
 4. Enable Pages with GitHub Actions. A successful snapshot triggers the deployment workflow to rebuild from `main`.
 
 The scheduled workflow runs on the default branch; the supplied deployment targets `main`. No dependencies are needed to run the daily script.
@@ -64,8 +64,8 @@ Unknown theme values use the default design. Theme selection lives only in the U
 
 ## Activity charts
 
-The progress chart fits the Guru axis around the observed counts, with whole-number ticks and padding. Lessons and reviews use separate axes because they include all subject types and can be much larger counts. Hover, keyboard focus, or tap reveals totals; point descriptions include changes from the previous snapshot.
+The progress chart overlays Guru kanji, lessons, and reviews with a separate labeled axis for each measure. It gives each Central calendar day a horizontal band and spaces that day's snapshots evenly within the band, so multiple checks on one day are easier to distinguish. Hover, keyboard focus, or tap reveals exact counts and timestamps.
 
 New workflow snapshots collect all assignments and review statistics. `lessonsCompleted` counts visible assignments with `started_at` set. `reviewsCompleted` sums meaning and reading answers, correct and incorrect, across all subjects in WaniKani's cumulative per-subject review statistics. One reviewed item may contribute two answers. The API does not supply full review event history, so old snapshots have no reconstructable review totals; the line begins at the first new workflow snapshot. Old snapshots without lesson counts are gaps, never fabricated zeroes. New snapshots also include `capturedAt` for the actual check timestamp; forecasts and chart spacing use actual elapsed time, with date-only legacy snapshots retained at their recorded UTC date boundary.
 
-Snapshot collection runs twice daily using `cron: '7 0,12 * * *'` with `timezone: America/Chicago`. Each timestamped check is retained separately, including manual runs; only an identical timestamp replaces an existing entry. History retains up to 366 days / 1,500 checks. The chart and history display Central time, and legacy snapshots without a capture time are marked as time unavailable.
+Snapshot collection runs daily using `cron: '7 12 * * *'` with `timezone: America/Chicago`. Manual runs can still add extra checks; each timestamped check is retained separately, and only an identical timestamp replaces an existing entry. History retains up to 366 days / 1,500 checks. The chart and history display Central time, and legacy snapshots without a capture time are marked as time unavailable.
