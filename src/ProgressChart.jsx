@@ -1,5 +1,5 @@
 import React, {useEffect, useId, useMemo, useRef, useState} from 'react';
-import {axis, chartTimeline, increase, levelUps, nearestSnapshot} from './chart-data.js';
+import {axis, chartTimeline, increase} from './chart-data.js';
 import {snapshotKey, snapshotLabel} from './forecast.js';
 
 const metrics = [
@@ -11,9 +11,9 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {timeZone: 'America/Chicago',
 const compactNumber = new Intl.NumberFormat('en', {notation: 'compact'});
 const number = value => Number.isFinite(value) ? value.toLocaleString() : 'Unavailable';
 
-function ChartPanel({metric, timeline, width, selected, onSelect}) {
+function ChartPanel({metric, timeline, width}) {
   const id = useId();
-  const {history, positions, markers} = timeline;
+  const {history, positions, markers, ticks} = timeline;
   const {key, title, countLabel, note} = metric;
   const bars = key === 'reviewsCompleted';
   const values = history.map((snapshot, index) => bars ? increase(history, index, key) : snapshot[key]);
@@ -27,36 +27,19 @@ function ChartPanel({metric, timeline, width, selected, onSelect}) {
     if (Number.isFinite(value)) points.push(`${Number.isFinite(values[index - 1]) ? 'L' : 'M'}${x(index)} ${y(value)}`);
     return points;
   }, []).join(' ');
-  const dateAt = index => {
-    const snapshot = history[index];
-    return dateLabel.format(new Date(snapshot.capturedAt || `${snapshot.date}T12:00:00Z`));
-  };
-  const last = history.length - 1;
-  const middle = nearestSnapshot(positions, .5);
-  const ticks = dateAt(0) === dateAt(last) ? [0] : [0, last];
-  if (positions[middle] > .27 && positions[middle] < .73 &&
-      dateAt(middle) !== dateAt(0) && dateAt(middle) !== dateAt(last)) ticks.splice(1, 0, middle);
   let previousLabel = -Infinity;
-  const value = values[selected];
-
-  function selectFromPlot(event) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const plotX = (event.clientX - rect.left) * width / rect.width;
-    const position = (plotX - left) / (right - left);
-    const interval = bars ? positions.findIndex((end, index) =>
-      Number.isFinite(values[index]) && position > positions[index - 1] && position <= end) : -1;
-    onSelect(interval >= 0 ? interval : nearestSnapshot(positions, position));
-  }
+  const value = values.at(-1);
+  const latest = history.at(-1);
 
   return <section className={`progress-chart progress-chart--${key}`} aria-labelledby={id}>
     <div className="chart-panel-heading">
       <h3 id={id}>{title}</h3>
       <div className="chart-reading">
         <strong>{number(value)}</strong> {Number.isFinite(value) && <span>{countLabel}</span>}
-        {bars && Number.isFinite(history[selected][key]) && <small>{number(history[selected][key])} cumulative</small>}
+        {bars && Number.isFinite(latest?.[key]) && <small>{number(latest[key])} cumulative</small>}
       </div>
     </div>
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title} over the shared timeline`} onClick={selectFromPlot}>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title} over the shared timeline`}>
       <title>{title}</title>
       {hasValues && scale.ticks.map((tick, index) => (scale.ticks.length <= 5 || index % 2 === 0) &&
         <g key={tick}>
@@ -87,11 +70,9 @@ function ChartPanel({metric, timeline, width, selected, onSelect}) {
         <text className="chart-label" x={width / 2} y={(top + bottom) / 2} textAnchor="middle">
           {bars ? 'No review intervals recorded yet' : 'No snapshots record this metric yet'}
         </text>}
-      <line className="chart-selection" x1={x(selected)} x2={x(selected)} y1={top} y2={bottom}/>
-      {Number.isFinite(value) && <circle className="chart-point" cx={x(selected)} cy={y(value)} r="5"/>}
-      {ticks.map((index, tickIndex) => <text key={index} className="chart-label"
-        x={tickIndex === 0 ? left : index === last ? right : x(index)} y={height - 6}
-        textAnchor={tickIndex === 0 ? 'start' : index === last ? 'end' : 'middle'}>{dateAt(index)}</text>)}
+      {ticks.map((time, index) => <text key={time} className="chart-label"
+        x={left + index * (right - left) / 2} y={height - 6}
+        textAnchor={['start', 'middle', 'end'][index]}>{dateLabel.format(time)}</text>)}
     </svg>
     <p className="chart-note">{note}</p>
   </section>;
@@ -101,14 +82,8 @@ export default function ProgressChart({history}) {
   const id = useId();
   const chartStack = useRef(null);
   const [width, setWidth] = useState(280);
-  const [selection, setSelection] = useState(null);
-  const timeline = useMemo(() => ({
-    history, positions: chartTimeline(history), markers: levelUps(history),
-  }), [history]);
-  const last = history.length - 1;
-  const selected = Math.min(selection ?? last, last);
-  const snapshot = history[selected];
-  const hasHistory = last >= 0;
+  const timeline = useMemo(() => chartTimeline(history), [history]);
+  const hasHistory = history.length > 0;
   useEffect(() => {
     const element = chartStack.current;
     if (!element) return;
@@ -116,29 +91,13 @@ export default function ProgressChart({history}) {
     observer.observe(element);
     return () => observer.disconnect();
   }, [hasHistory]);
-  if (!snapshot) return null;
+  if (!hasHistory) return null;
 
-  const observed = timeline.markers.some(marker => marker.index === selected);
-  const start = selected === 0 ? ' · Starting level' : observed ? ' · First observed at this level' : '';
-  const label = `${snapshotLabel(snapshot)} · Level ${snapshot.level}${start}`;
-  const select = index => setSelection(Math.min(last, Math.max(0, index)));
   return <section className="progress-timeline" aria-labelledby={`${id}-heading`}>
-    <div className="section-title"><h2 id={`${id}-heading`}>Progress over time</h2><span>Central time</span></div>
-    <div className="chart-controls">
-      <div className="chart-stepper">
-        <button type="button" aria-label="Previous snapshot" disabled={selected === 0} onClick={() => select(selected - 1)}>‹</button>
-        <div className="chart-scrubber">
-          <label htmlFor={`${id}-snapshot`}>Selected snapshot</label>
-          <input id={`${id}-snapshot`} type="range" min="0" max={last} value={selected} disabled={last === 0}
-            aria-valuetext={`${label}. ${number(snapshot.passed)} Guru kanji. ${number(snapshot.lessonsCompleted)} lessons. Review answers since previous snapshot: ${number(increase(history, selected, "reviewsCompleted"))}.`} onChange={event => select(Number(event.target.value))}/>
-        </div>
-        <button type="button" aria-label="Next snapshot" disabled={selected === last} onClick={() => select(selected + 1)}>›</button>
-      </div>
-      <p className="chart-snapshot" role="status">{label}</p>
-      {timeline.markers.length > 0 && <p className="chart-note">Dashed lines mark the first snapshot at a higher level.</p>}
-    </div>
+    <div className="section-title"><h2 id={`${id}-heading`}>Last 30 days</h2><span>Central time</span></div>
+    {timeline.markers.length > 0 && <p className="chart-marker-note chart-note">Dashed lines mark the first snapshot at a higher level.</p>}
     <div className="chart-stack" ref={chartStack}>
-      {metrics.map(metric => <ChartPanel key={metric.key} {...{metric, timeline, width, selected}} onSelect={select}/>)}
+      {metrics.map(metric => <ChartPanel key={metric.key} {...{metric, timeline, width}}/>)}
     </div>
   </section>;
 }

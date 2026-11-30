@@ -59,6 +59,7 @@ The default home URL retains the original design. Add a query parameter to previ
 
 - `?theme=tokyo`: Tokyo subway signage, numbered stations, orange route line, yellow dividers.
 - `?theme=blog`: pastel block mosaic, dashed MF mark, blue links, bordered white panels.
+- `?theme=anime`: illustrated twilight hero, indigo panels, coral and pastel chart accents, and an original lo-fi loop you can play from the header.
 
 Unknown theme values use the default design. Theme selection lives only in the URL; it is not stored in the browser. Edit `src/themes.css` for the alternate styles, and `src/blog-mosaic.svg` for the blog background. The original styling stays in `src/style.css`.
 
@@ -68,7 +69,7 @@ New snapshots include `lessonsCompletedByType` and `reviewAnswersByType` with cu
 
 ## Activity charts
 
-Three stacked charts share an elapsed-time timeline: cumulative Guru kanji, cumulative lessons, and review answers between consecutive snapshots. Dashed lines show the first snapshot observed at a higher level. Tap or click a plot, move the snapshot slider, or use the previous and next buttons to compare the same check across all three charts.
+Three stacked charts share a fixed timeline covering the 30 days up to the time the dashboard loads. They show cumulative Guru kanji, cumulative lessons, and review answers between consecutive snapshots. Dashed lines show the first snapshot observed at a higher level. Review intervals are shown when both checks fall inside the window.
 
 `lessonsCompleted` counts visible assignments with `started_at` set. `reviewsCompleted` sums correct and incorrect meaning and reading answers across WaniKani's cumulative per-subject review statistics. One reviewed item may contribute two answers. Review bars span the period between checks because the snapshots cannot establish the distribution of answers within that period. An interval requires two consecutive review totals with no decrease. Older snapshots without lesson or review counts leave gaps. Date-only legacy snapshots are placed at their recorded UTC date boundary for chart spacing.
 

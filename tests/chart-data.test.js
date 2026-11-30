@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {axis,chartTimeline,increase,nearestSnapshot} from '../src/chart-data.js';
+import {axis,chartTimeline,increase} from '../src/chart-data.js';
 test('Guru axis fits recorded range with whole-number ticks',()=>{
  const scale=axis([89,91,97]);assert.ok(scale.min>0);assert.ok(scale.min<=89);assert.ok(scale.max>=97);assert.ok(scale.max-scale.min<=20);assert.ok(scale.ticks.every(Number.isInteger));
 });
@@ -21,17 +21,21 @@ test('level markers exclude the starting baseline and repeated levels, and prese
  assert.deepEqual(levelUps([{level:5},{level:4}]),[]);
 });
 
-test('shared chart positions preserve elapsed time for legacy and same-day checks', () => {
+test('the 30-day timeline excludes older and future checks while preserving level-up context', () => {
   const history = [
-    {date: '2026-11-28'},
-    {capturedAt: '2026-11-28T12:00:00Z'},
-    {capturedAt: '2026-11-30T00:00:00Z'},
+    {date: '2026-10-31', level: 4},
+    {date: '2026-11-01', level: 5},
+    {capturedAt: '2026-11-01T12:00:00Z', level: 5},
+    {date: '2026-12-02', level: 6},
   ];
-  const positions = chartTimeline(history);
-  assert.deepEqual(positions, [0, .25, 1]);
-  assert.deepEqual(chartTimeline(history.slice(0, 1)), [.5]);
-  assert.equal(nearestSnapshot(positions, .28), 1);
-  assert.equal(nearestSnapshot(positions, .98), 2);
+  const end = Date.parse('2026-12-01T00:00:00Z');
+  const timeline = chartTimeline(history, end);
+  assert.deepEqual(timeline.history, history.slice(1, 3));
+  assert.deepEqual(timeline.positions, [0, 1 / 60]);
+  assert.deepEqual(timeline.markers, [{index: 0, snapshot: history[1]}]);
+  assert.deepEqual(timeline.ticks.map(time => new Date(time).toISOString().slice(0, 10)),
+    ['2026-11-01', '2026-11-16', '2026-12-01']);
+  assert.deepEqual(chartTimeline(history, Date.parse('2027-02-01')).history, []);
 });
 
 test('review intervals distinguish zero answers from a missing or decreasing total', () => {

@@ -1,4 +1,4 @@
-import {snapshotTime} from "./forecast.js";
+import {day, snapshotTime} from "./forecast.js";
 
 
 export function axis(values, zero = false) {
@@ -24,13 +24,22 @@ export function levelUps(history) {
   return history.flatMap((snapshot, index) => index > 0 && snapshot.level > history[index-1].level ? [{snapshot, index}] : []);
 }
 
-export function chartTimeline(history) {
-  const times = history.map(snapshotTime);
-  const span = times.at(-1) - times[0];
-  return times.map(time => span > 0 ? (time - times[0]) / span : .5);
-}
-
-export function nearestSnapshot(positions, position) {
-  return positions.reduce((nearest, value, index) =>
-    Math.abs(value - position) < Math.abs(positions[nearest] - position) ? index : nearest, 0);
+export function chartTimeline(history, end = Date.now()) {
+  const span = 30 * day;
+  const start = end - span;
+  const visible = history.filter(snapshot => {
+    const time = snapshotTime(snapshot);
+    return time >= start && time <= end;
+  });
+  const first = history.indexOf(visible[0]);
+  const context = first > 0 ? [history[first - 1], ...visible] : visible;
+  const offset = context.length - visible.length;
+  const markers = levelUps(context)
+    .map(marker => ({...marker, index: marker.index - offset}));
+  return {
+    history: visible,
+    positions: visible.map(snapshot => (snapshotTime(snapshot) - start) / span),
+    markers,
+    ticks: [start, start + span / 2, end],
+  };
 }
