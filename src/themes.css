@@ -27,12 +27,11 @@
 [data-theme="tokyo"] progress::-webkit-progress-value{border-radius:0;background:#ff7900}
 [data-theme="tokyo"] progress::-moz-progress-bar{background:#ff7900}
 [data-theme="tokyo"] .section-title h3{border-left:12px solid #0656c7;padding-left:14px;text-transform:uppercase;letter-spacing:-.5px}
-[data-theme="tokyo"] .progress-chart{border:0;border-radius:0;background:transparent;border-bottom:4px solid #131313;padding:8px 0 20px}
+[data-theme="tokyo"] .progress-chart{--chart-ink:#b44d00;box-shadow:none;border-radius:0;background:transparent;border-bottom:4px solid #131313;padding:8px 0 20px}
 [data-theme="tokyo"] .chart-grid{stroke:#ccc}
 [data-theme="tokyo"] .chart-label{fill:#333}
 [data-theme="tokyo"] .chart-line{stroke:#ff7900;stroke-width:4}
 [data-theme="tokyo"] .chart-point{fill:#faf9f5;stroke:#ff7900;stroke-width:3}
-[data-theme="tokyo"] .chart-point:focus,[data-theme="tokyo"] .chart-point:hover{fill:#ff7900;stroke:#131313}
 [data-theme="tokyo"] .milestones{border:0;border-radius:0;padding-left:18px}
 [data-theme="tokyo"] article{border-bottom:1px solid #ccc;background:transparent;padding:22px 0 22px 20px;gap:24px;overflow:visible}
 [data-theme="tokyo"] article:before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:#ff7900}
@@ -74,10 +73,9 @@
 [data-theme="blog"] .section-title{margin:0 0 20px;align-items:flex-start}
 [data-theme="blog"] h3{font-size:21px;font-weight:700}
 [data-theme="blog"] .section-title h3{color:#303fa0;text-decoration:underline;text-underline-offset:3px}
-[data-theme="blog"] .progress-chart{border:0;border-radius:0;padding:0;background:white}
+[data-theme="blog"] .progress-chart{--chart-ink:#303fa0;box-shadow:none;border-radius:0;padding:0;background:white}
 [data-theme="blog"] .chart-line{stroke:#303fa0}
 [data-theme="blog"] .chart-point{fill:#303fa0;stroke:white}
-[data-theme="blog"] .chart-point:focus,[data-theme="blog"] .chart-point:hover{fill:#111;stroke:#303fa0}
 [data-theme="blog"] .chart-label{fill:#333}
 [data-theme="blog"] .chart-grid{stroke:#ddd}
 [data-theme="blog"] .milestones{border:0;border-radius:0}

@@ -19,9 +19,33 @@ test('zero growth has no dates and level 60 has no future milestones',()=>{
  assert.equal(forecast([entry('2026-01-01',2),entry('2026-01-02',2)]).milestones[0].date,null);
  assert.deepEqual(forecast([entry('2026-01-01',2,60)]).milestones,[]);
 });
-test('snapshots track lessons across all subject types including radicals',()=>{
- const data={user:{id:1,level:1},subjects:[],assignments:[{data:{subject_id:1,started_at:'2026-11-01',subject_type:'kanji'}},{data:{subject_id:2,started_at:'2026-11-01',subject_type:'radical'}},{data:{subject_id:3,started_at:null}},{data:{subject_id:4,started_at:'2026-11-01',hidden:true}}],statistics:[{data:{meaning_correct:10,meaning_incorrect:5,reading_correct:10}},{data:{meaning_correct:4}},{data:{meaning_correct:50,hidden:true}}]};
- const s=snapshot(data,new Date('2026-11-02T12:00:00Z'));assert.equal(s.lessonsCompleted,2);assert.equal(s.capturedAt,'2026-11-02T12:00:00.000Z');
+test('snapshots break down lessons and review answers by subject type', () => {
+  const started_at = '2026-11-01';
+  const data = {
+    user: {id: 1, level: 1},
+    subjects: [],
+    assignments: [
+      {subject_type: 'kanji', started_at},
+      {subject_type: 'radical', started_at},
+      {subject_type: 'vocabulary', started_at: null},
+      {subject_type: 'vocabulary', started_at, hidden: true},
+      {subject_type: 'kana_vocabulary', started_at},
+      {started_at},
+    ].map((data, index) => ({data: {...data, subject_id: index + 1}})),
+    statistics: [
+      {subject_type: 'kanji', meaning_correct: 10, meaning_incorrect: 5, reading_correct: 10, reading_incorrect: 2},
+      {subject_type: 'radical', meaning_correct: 4},
+      {subject_type: 'vocabulary', meaning_correct: 50, hidden: true},
+      {subject_type: 'kana_vocabulary', meaning_correct: 6},
+      {subject_type: 'constructor', meaning_correct: 3},
+    ].map(data => ({data})),
+  };
+  const result = snapshot(data, new Date('2026-11-02T12:00:00Z'));
+  assert.equal(result.capturedAt, '2026-11-02T12:00:00.000Z');
+  assert.equal(result.lessonsCompleted, 4);
+  assert.equal(result.reviewsCompleted, 90);
+  assert.deepEqual(result.lessonsCompletedByType, {radical: 1, kanji: 1, vocabulary: 0, kana_vocabulary: 1, unknown: 1});
+  assert.deepEqual(result.reviewAnswersByType, {radical: 4, kanji: 27, vocabulary: 50, kana_vocabulary: 6, unknown: 3});
 });
 test('retains midnight and noon Central checks on the same UTC day, and uses half-day elapsed pace',()=>{
  const first={...entry('2026-11-23',2),capturedAt:'2026-11-23T06:00:00.000Z'};

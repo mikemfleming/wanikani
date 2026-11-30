@@ -1,3 +1,6 @@
+import {snapshotTime} from "./forecast.js";
+
+
 export function axis(values, zero = false) {
   const valid = values.filter(Number.isFinite);
   const min = valid.length ? Math.min(...valid) : 0;
@@ -19,4 +22,15 @@ export function increase(history, index, key) {
 // The first snapshot establishes a baseline; only later increases are level-ups.
 export function levelUps(history) {
   return history.flatMap((snapshot, index) => index > 0 && snapshot.level > history[index-1].level ? [{snapshot, index}] : []);
+}
+
+export function chartTimeline(history) {
+  const times = history.map(snapshotTime);
+  const span = times.at(-1) - times[0];
+  return times.map(time => span > 0 ? (time - times[0]) / span : .5);
+}
+
+export function nearestSnapshot(positions, position) {
+  return positions.reduce((nearest, value, index) =>
+    Math.abs(value - position) < Math.abs(positions[nearest] - position) ? index : nearest, 0);
 }

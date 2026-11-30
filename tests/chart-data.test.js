@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {axis,increase} from '../src/chart-data.js';
+import {axis,chartTimeline,increase,nearestSnapshot} from '../src/chart-data.js';
 test('Guru axis fits recorded range with whole-number ticks',()=>{
  const scale=axis([89,91,97]);assert.ok(scale.min>0);assert.ok(scale.min<=89);assert.ok(scale.max>=97);assert.ok(scale.max-scale.min<=20);assert.ok(scale.ticks.every(Number.isInteger));
 });
@@ -19,4 +19,23 @@ test('level markers exclude the starting baseline and repeated levels, and prese
  const history=[{level:4},{level:4},{level:5},{level:5},{level:7}];
  assert.deepEqual(levelUps(history).map(m=>[m.index,m.snapshot.level]),[[2,5],[4,7]]);
  assert.deepEqual(levelUps([{level:5},{level:4}]),[]);
+});
+
+test('shared chart positions preserve elapsed time for legacy and same-day checks', () => {
+  const history = [
+    {date: '2026-11-28'},
+    {capturedAt: '2026-11-28T12:00:00Z'},
+    {capturedAt: '2026-11-30T00:00:00Z'},
+  ];
+  const positions = chartTimeline(history);
+  assert.deepEqual(positions, [0, .25, 1]);
+  assert.deepEqual(chartTimeline(history.slice(0, 1)), [.5]);
+  assert.equal(nearestSnapshot(positions, .28), 1);
+  assert.equal(nearestSnapshot(positions, .98), 2);
+});
+
+test('review intervals distinguish zero answers from a missing or decreasing total', () => {
+  const history = [undefined, 10, 10, 14, undefined, 20, 4].map(reviewsCompleted => ({reviewsCompleted}));
+  assert.deepEqual(history.map((_, index) => increase(history, index, 'reviewsCompleted')),
+    [null, null, 0, 4, null, null, null]);
 });

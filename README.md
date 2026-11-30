@@ -26,7 +26,7 @@ The GitHub Actions workflow is the only snapshot writer:
 
 The scheduled workflow runs on the default branch; the supplied deployment targets `main`. No dependencies are needed to run the daily script.
 
-`public/progress.json` contains your numeric WaniKani user ID, daily level, passed-kanji count, lesson count, review-answer count and per-level totals. It is committed and published with the website. Enable this workflow only if you are comfortable sharing these progress statistics. The API token remains an Actions secret and is never written into the JSON or frontend bundle.
+`public/progress.json` contains your numeric WaniKani user ID, daily level, passed-kanji count, lesson and review-answer counts (overall and by subject type), and per-level totals. It is committed and published with the website. Enable this workflow only if you are comfortable sharing these progress statistics. The API token remains an Actions secret and is never written into the JSON or frontend bundle.
 
 Run locally with the token already in your environment:
 
@@ -62,10 +62,14 @@ The default home URL retains the original design. Add a query parameter to previ
 
 Unknown theme values use the default design. Theme selection lives only in the URL; it is not stored in the browser. Edit `src/themes.css` for the alternate styles, and `src/blog-mosaic.svg` for the blog background. The original styling stays in `src/style.css`.
 
+## Study activity in snapshots
+
+New snapshots include `lessonsCompletedByType` and `reviewAnswersByType` with cumulative counts for radicals, kanji, vocabulary, and kana-only vocabulary. The `unknown` bucket retains counts for records without a recognized subject type. Published historical snapshots keep their original fields.
+
 ## Activity charts
 
-The progress chart overlays Guru kanji, lessons, and reviews with a separate labeled axis for each measure. It gives each Central calendar day a horizontal band and spaces that day's snapshots evenly within the band, so multiple checks on one day are easier to distinguish. Hover, keyboard focus, or tap reveals exact counts and timestamps.
+Three stacked charts share an elapsed-time timeline: cumulative Guru kanji, cumulative lessons, and review answers between consecutive snapshots. Dashed lines show the first snapshot observed at a higher level. Tap or click a plot, move the snapshot slider, or use the previous and next buttons to compare the same check across all three charts.
 
-New workflow snapshots collect all assignments and review statistics. `lessonsCompleted` counts visible assignments with `started_at` set. `reviewsCompleted` sums meaning and reading answers, correct and incorrect, across all subjects in WaniKani's cumulative per-subject review statistics. One reviewed item may contribute two answers. The API does not supply full review event history, so old snapshots have no reconstructable review totals; the line begins at the first new workflow snapshot. Old snapshots without lesson counts are gaps, never fabricated zeroes. New snapshots also include `capturedAt` for the actual check timestamp; forecasts and chart spacing use actual elapsed time, with date-only legacy snapshots retained at their recorded UTC date boundary.
+`lessonsCompleted` counts visible assignments with `started_at` set. `reviewsCompleted` sums correct and incorrect meaning and reading answers across WaniKani's cumulative per-subject review statistics. One reviewed item may contribute two answers. Review bars span the period between checks because the snapshots cannot establish the distribution of answers within that period. An interval requires two consecutive review totals with no decrease. Older snapshots without lesson or review counts leave gaps. Date-only legacy snapshots are placed at their recorded UTC date boundary for chart spacing.
 
 Snapshot collection runs daily using `cron: '7 12 * * *'` with `timezone: America/Chicago`. Manual runs can still add extra checks; each timestamped check is retained separately, and only an identical timestamp replaces an existing entry. History retains up to 366 days / 1,500 checks. The chart and history display Central time, and legacy snapshots without a capture time are marked as time unavailable.

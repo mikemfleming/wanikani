@@ -5,17 +5,34 @@ export function snapshotLabel(s) {
   if (!s.capturedAt) return `${s.date} (time unavailable)`;
   return new Date(s.capturedAt).toLocaleString('en-US', {timeZone:'America/Chicago', month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'});
 }
+const emptySubjectCounts = () => ({radical: 0, kanji: 0, vocabulary: 0, kana_vocabulary: 0, unknown: 0});
+const subjectBucket = (counts, type) => Object.hasOwn(counts, type) ? type : 'unknown';
+const answerFields = ['meaning_correct', 'meaning_incorrect', 'reading_correct', 'reading_incorrect'];
+
 export function snapshot(data, now = new Date()) {
   const visible = data.subjects.filter(s => s.object === 'kanji' && !s.data.hidden_at);
-  const assignments = new Map(data.assignments.filter(a => !a.data.hidden).map(a => [a.data.subject_id, a.data]));
+  const assignments = new Map();
+  const lessonsCompletedByType = emptySubjectCounts();
+  const reviewAnswersByType = emptySubjectCounts();
+  let lessonsCompleted = 0;
+  let reviewsCompleted = 0;
+  for (const {data: assignment} of data.assignments) {
+    if (assignment.hidden) continue;
+    assignments.set(assignment.subject_id, assignment);
+    if (assignment.started_at) {
+      lessonsCompleted += 1;
+      lessonsCompletedByType[subjectBucket(lessonsCompletedByType, assignment.subject_type)] += 1;
+    }
+  }
+  // Review statistics provide cumulative answer counts per subject.
+  for (const {data: statistic} of data.statistics || []) {
+    const answers = answerFields.reduce((sum, key) => sum + (Number(statistic[key]) || 0), 0);
+    reviewsCompleted += answers;
+    reviewAnswersByType[subjectBucket(reviewAnswersByType, statistic.subject_type)] += answers;
+  }
   return { date: now.toISOString().slice(0, 10), account: data.user.id, level: data.user.level,
     capturedAt: now.toISOString(),
-    lessonsCompleted: data.assignments.filter(a => !a.data.hidden && a.data.started_at).length,
-    // Review statistics expose per-subject answer counts, not a review-event history.
-    // Count each meaning/reading prompt once, whether it was right or wrong.
-    reviewsCompleted: (data.statistics || []).reduce((total, item) => total +
-      ['meaning_correct', 'meaning_incorrect', 'reading_correct', 'reading_incorrect']
-        .reduce((sum, key) => sum + (Number(item.data[key]) || 0), 0), 0),
+    lessonsCompleted, reviewsCompleted, lessonsCompletedByType, reviewAnswersByType,
     passed: visible.filter(s => assignments.get(s.id)?.passed_at).length,
     levels: Array.from({length: 60}, (_, i) => {
       const kanji = visible.filter(s => s.data.level === i + 1);
