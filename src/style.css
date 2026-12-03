@@ -22,3 +22,22 @@
   .chart-reading small { display: inline; margin-left: 10px; }
   .chart-panel-heading, .progress-chart .chart-note { padding-inline: 18px; }
 }
+
+.chart-plot { position: relative; }
+.chart-datum { cursor: crosshair; }
+.chart-datum:hover .chart-bar, .chart-datum:focus .chart-bar { opacity: 1; }
+.chart-tooltip {
+  position: absolute;
+  --tooltip-width: min(14rem, 90%);
+  width: var(--tooltip-width);
+  box-sizing: border-box;
+  pointer-events: none;
+  transform: translateY(calc(-100% - 6px));
+  padding: 6px 9px;
+  background: #242430;
+  color: #fff;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font: 13px/1.4 system-ui, sans-serif;
+  z-index: 1;
+}

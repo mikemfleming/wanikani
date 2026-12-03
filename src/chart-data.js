@@ -24,22 +24,35 @@ export function levelUps(history) {
   return history.flatMap((snapshot, index) => index > 0 && snapshot.level > history[index-1].level ? [{snapshot, index}] : []);
 }
 
+const centralDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+
+// Use calendar dates as axis coordinates so daylight saving changes don't shift points.
 export function chartTimeline(history, end = Date.now()) {
-  const span = 30 * day;
-  const start = end - span;
-  const visible = history.filter(snapshot => {
-    const time = snapshotTime(snapshot);
-    return time >= start && time <= end;
-  });
-  const first = history.indexOf(visible[0]);
-  const context = first > 0 ? [history[first - 1], ...visible] : visible;
-  const offset = context.length - visible.length;
-  const markers = levelUps(context)
-    .map(marker => ({...marker, index: marker.index - offset}));
+  const lastDay = Date.parse(centralDate.format(end));
+  const span = 29 * day;
+  const start = lastDay - span;
+  const daily = new Map();
+  const markers = [];
+  let previous;
+  for (const snapshot of history) {
+    if (snapshotTime(snapshot) > end) continue;
+    const date = snapshot.capturedAt ? centralDate.format(snapshotTime(snapshot)) : snapshot.date;
+    const time = Date.parse(date);
+    if (time >= start && time <= lastDay) {
+      daily.set(time, snapshot);
+      if (previous && snapshot.level > previous.level) {
+        markers.push({snapshot, time});
+      }
+    }
+    previous = snapshot;
+  }
+  const dates = [...daily.keys()].sort((a, b) => a - b);
   return {
-    history: visible,
-    positions: visible.map(snapshot => (snapshotTime(snapshot) - start) / span),
-    markers,
-    ticks: [start, start + span / 2, end],
+    history: dates.map(time => daily.get(time)),
+    positions: dates.map(time => (time - start) / span),
+    markers: markers.map(({snapshot, time}) => ({snapshot, index: dates.indexOf(time)})),
+    ticks: [start, start + 15 * day, lastDay],
   };
 }
