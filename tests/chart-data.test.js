@@ -33,7 +33,7 @@ test('the 30-day timeline excludes older and future checks while preserving leve
   const timeline = chartTimeline(history, end);
   assert.deepEqual(timeline.history, history.slice(2, 4));
   assert.deepEqual(timeline.positions, [0, 1 / 29]);
-  assert.deepEqual(timeline.markers, [{index: 0, snapshot: history[1]}]);
+  assert.deepEqual(timeline.markers, [{index: 0, snapshot: history[2]}]);
   assert.deepEqual(timeline.ticks.map(time => new Date(time).toISOString().slice(0, 10)),
     ['2026-11-01', '2026-11-16', '2026-11-30']);
   assert.deepEqual(chartTimeline(history, Date.parse('2027-02-01')).history, []);

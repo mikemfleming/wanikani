@@ -41,3 +41,25 @@
   font: 13px/1.4 system-ui, sans-serif;
   z-index: 1;
 }
+
+#snapshots .snapshot-pace-panel { padding: 16px; }
+.snapshot-pace-panel { margin-bottom: 12px; }
+.snapshot-caption { font-size: 12px; margin: 4px 0 0; }
+.snapshot-pace { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.snapshot-pace th, .snapshot-pace td { padding: 8px; vertical-align: top; }
+.snapshot-pace thead th { font-size: 12px; }
+.snapshot-pace tbody th { font-size: 14px; }
+.snapshot-pace tbody tr { border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+.snapshot-pace th:first-child { width: 28%; padding-inline-start: 0; }
+.snapshot-pace th:last-child, .snapshot-pace td:last-child { padding-inline-end: 0; }
+.snapshot-pace-value { display: block; font-size: clamp(17px, 3vw, 24px); line-height: 1.15; }
+.snapshot-pace-track { height: 5px; margin: 5px 0; border-radius: 4px; background: color-mix(in srgb, currentColor 14%, transparent); }
+.snapshot-pace-track span { display: block; height: 100%; border-radius: inherit; background: var(--chart-ink); }
+.snapshot-pace-total, .snapshot-pace-coverage { display: block; font-size: 11px; line-height: 1.35; }
+#snapshots .snapshot-heading { margin-top: 36px; }
+@media (max-width: 650px) {
+  #snapshots .snapshot-pace-panel { padding: 12px; }
+  .snapshot-pace th, .snapshot-pace td { padding-inline: 4px; }
+  #snapshots .history > div { flex-wrap: wrap; }
+  #snapshots .history > div > span:last-child { width: 100%; text-align: left; }
+}

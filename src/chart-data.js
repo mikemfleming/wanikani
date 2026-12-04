@@ -1,4 +1,5 @@
-import {day, snapshotTime} from "./forecast.js";
+import {day} from "./forecast.js";
+import {centralDay, dailySnapshots} from "./snapshot-days.js";
 
 
 export function axis(values, zero = false) {
@@ -24,35 +25,27 @@ export function levelUps(history) {
   return history.flatMap((snapshot, index) => index > 0 && snapshot.level > history[index-1].level ? [{snapshot, index}] : []);
 }
 
-const centralDate = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
-});
-
 // Use calendar dates as axis coordinates so daylight saving changes don't shift points.
 export function chartTimeline(history, end = Date.now()) {
-  const lastDay = Date.parse(centralDate.format(end));
+  const lastDay = centralDay(end);
   const span = 29 * day;
   const start = lastDay - span;
-  const daily = new Map();
+  const daily = [];
   const markers = [];
   let previous;
-  for (const snapshot of history) {
-    if (snapshotTime(snapshot) > end) continue;
-    const date = snapshot.capturedAt ? centralDate.format(snapshotTime(snapshot)) : snapshot.date;
-    const time = Date.parse(date);
+  for (const [time, snapshot] of dailySnapshots(history, end)) {
     if (time >= start && time <= lastDay) {
-      daily.set(time, snapshot);
       if (previous && snapshot.level > previous.level) {
-        markers.push({snapshot, time});
+        markers.push({snapshot, index: daily.length});
       }
+      daily.push([time, snapshot]);
     }
     previous = snapshot;
   }
-  const dates = [...daily.keys()].sort((a, b) => a - b);
   return {
-    history: dates.map(time => daily.get(time)),
-    positions: dates.map(time => (time - start) / span),
-    markers: markers.map(({snapshot, time}) => ({snapshot, index: dates.indexOf(time)})),
+    history: daily.map(([, snapshot]) => snapshot),
+    positions: daily.map(([time]) => (time - start) / span),
+    markers,
     ticks: [start, start + 15 * day, lastDay],
   };
 }
