@@ -28,11 +28,13 @@ The scheduled workflow runs on the default branch; the supplied deployment targe
 
 `public/progress.json` contains your numeric WaniKani user ID, daily level, passed-kanji count, lesson and review-answer counts (overall and by subject type), and per-level totals. It is committed and published with the website. Enable this workflow only if you are comfortable sharing these progress statistics. The API token remains an Actions secret and is never written into the JSON or frontend bundle.
 
-Run locally with the token already in your environment:
+Run locally with your read-only WaniKani token as the first argument.
 
 ```sh
-pnpm snapshot
+npm run snapshot -- "<your-token>"
 ```
+
+When you omit the argument, `npm run snapshot` reads `WANIKANI_API_TOKEN` from the environment.
 
 `WANIKANI_PROGRESS_FILE` optionally overrides the output path, which defaults to `public/progress.json`. Use one writer per file. Invalid JSON and account mismatches fail without overwriting history. Writes use atomic rename. The published JSON is the sole source of displayed history.
 

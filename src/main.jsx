@@ -41,16 +41,30 @@ function App(){
  {latest&&<><section className="hero" id="progress"><div>{theme==='tokyo'&&<div className="station-journey" aria-label={`Current level ${latest.level}${latest.level<60?`, next level ${latest.level+1}`:''}`}><span className="station-badge"><small>K</small>{String(latest.level).padStart(2,'0')}</span>{latest.level<60&&<><span className="journey-arrow" aria-hidden="true">→</span><span className="station-badge"><small>K</small>{String(latest.level+1).padStart(2,'0')}</span></>}</div>}<p className="eyebrow">{latest.level===60?'LEVEL 60 REACHED':`NEXT UP · LEVEL ${latest.level+1}`}</p><h2>{latest.level===60?'You made it.':date(prediction.milestones[0]?.date)}</h2><p>{prediction.rate===null?'Waiting for at least two snapshots at different times within the past 28 days to estimate your pace.':prediction.rate===0?'No new Guru kanji in the recorded window. Dates will appear once your count increases.':`At your recent pace of ${prediction.rate.toFixed(1)} new Guru kanji per day.`}</p></div><div className="count"><strong>{latest.passed}</strong><span>kanji reached Guru</span></div></section>
  {theme==='anime' && <AnimeCelebration history={history}/>}
  {current&&<section className="progress"><div><h3>Level {latest.level} progress</h3><span>{current.passed} / {target} kanji to pass this level</span></div><progress max={target||1} value={Math.min(current.passed,target)}/><p>{Math.max(0,target-current.passed)} more current-level kanji to reach the 90% threshold.</p></section>}
+ <section aria-labelledby="one-review-title">
+   <div className="section-title"><h3 id="one-review-title">One review from Guru</h3><span>Level {latest.level} · {snapshotLabel(latest)}</span></div>
+   {!latest.oneReviewAway ? <p>The next updated snapshot will include individual kanji.</p>
+     : latest.oneReviewAway.length === 0 ? <p>No current-level kanji are one review from Guru.</p>
+     : <ul className="guru-list">{latest.oneReviewAway.map(({character, meaning, readings}) => (
+       <li key={character}>
+         <strong lang="ja">{character}</strong>
+         <span>{meaning}</span>
+         {readings?.length ? <small lang="ja">{readings.join('・')}</small> : <small>Reading unavailable</small>}
+       </li>
+     ))}</ul>}
+ </section>
  <section id="snapshots" aria-label="Snapshots">
    <SnapshotSummary daily={daily}/>
    <ProgressChart history={displayed}/>
-   <div className="section-title"><h3>Snapshot history</h3><span>{displayed.length} recorded days</span></div>
+ </section>
+ <section id="levels"><div className="section-title"><h3>Levels ahead</h3><span>Estimated at your recent pace</span></div>{prediction.milestones.length?<div className="milestones">{prediction.milestones.slice(0,6).map((m,i)=><article key={m.level}><span className="level">{theme==='tokyo'&&<small>K</small>}{String(m.level).padStart(2,'0')}</span><div><h3>Level {m.level}</h3><p>{m.remaining} more kanji across the intervening levels</p></div><strong>{m.date?date(m.date):'—'}</strong>{i===0&&<span className="next">NEXT</span>}</article>)}</div>:<p>No further levels to forecast.</p>}</section>
+ <section id="snapshot-history" aria-labelledby="snapshot-history-title">
+   <div className="section-title"><h3 id="snapshot-history-title">Snapshot history</h3><span>{displayed.length} recorded days</span></div>
    <div className="history">{displayed.slice(-14).reverse().map((s,i)=><div key={snapshotKey(s)}>
      <span>{snapshotLabel(s)}</span><strong>{s.passed} kanji</strong>
      <span>{displayed.at(-i-2)?`${s.passed-displayed.at(-i-2).passed>=0?'+':''}${s.passed-displayed.at(-i-2).passed} since previous recorded day`:'First recorded count'}</span>
    </div>)}</div>
  </section>
- <section id="levels"><div className="section-title"><h3>Levels ahead</h3><span>Estimated at your recent pace</span></div>{prediction.milestones.length?<div className="milestones">{prediction.milestones.slice(0,6).map((m,i)=><article key={m.level}><span className="level">{theme==='tokyo'&&<small>K</small>}{String(m.level).padStart(2,'0')}</span><div><h3>Level {m.level}</h3><p>{m.remaining} more kanji across the intervening levels</p></div><strong>{m.date?date(m.date):'—'}</strong>{i===0&&<span className="next">NEXT</span>}</article>)}</div>:<p>No further levels to forecast.</p>}</section>
  <footer>Last checked {snapshotLabel(latest)} · Pace uses up to 28 days of snapshots.<p>These are pace estimates, not guaranteed unlock dates. Each level requires 90% of its own kanji to reach Guru. Radical unlocks, review timing, and lesson choices can change your actual date. Kanji stay counted after reaching Guru, even if they later fall back to Apprentice.</p><p>Progress is collected by the daily workflow. This page only displays published snapshots.</p></footer></>}
  {!busy&&!error&&!latest&&<p>No daily snapshots have been published yet.</p>}{busy&&<p role="status">Loading published snapshots…</p>}{error&&<p className="error" role="alert">{error}</p>}</main>
 }

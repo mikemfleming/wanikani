@@ -60,6 +60,28 @@
 @media (max-width: 650px) {
   #snapshots .snapshot-pace-panel { padding: 12px; }
   .snapshot-pace th, .snapshot-pace td { padding-inline: 4px; }
-  #snapshots .history > div { flex-wrap: wrap; }
-  #snapshots .history > div > span:last-child { width: 100%; text-align: left; }
+  #snapshot-history .history > div { flex-wrap: wrap; }
+  #snapshot-history .history > div > span:last-child { width: 100%; text-align: left; }
 }
+
+.guru-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr));
+  gap: .5rem;
+}
+.guru-list li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: .15rem;
+  padding: .6rem .35rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: .65rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.guru-list strong { font-size: 1.8rem; line-height: 1.25; }
+.guru-list span { font-size: .9rem; font-weight: 600; }
+.guru-list small { font-size: .85rem; }

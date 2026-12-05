@@ -30,7 +30,20 @@ export function snapshot(data, now = new Date()) {
     reviewsCompleted += answers;
     reviewAnswersByType[subjectBucket(reviewAnswersByType, statistic.subject_type)] += answers;
   }
+  const oneReviewAway = [];
+  for (const {id, data: subject} of visible) {
+    const assignment = assignments.get(id);
+    if (subject.level !== data.user.level || assignment?.srs_stage !== 4 || assignment.passed_at) continue;
+    oneReviewAway.push({
+      character: subject.characters,
+      meaning: subject.meanings.find(meaning => meaning.primary)?.meaning,
+      readings: (subject.readings || []).filter(reading => reading.primary).map(reading => reading.reading),
+      availableAt: assignment.available_at,
+    });
+  }
+  oneReviewAway.sort((a, b) => (Date.parse(a.availableAt) || Infinity) - (Date.parse(b.availableAt) || Infinity));
   return { date: now.toISOString().slice(0, 10), account: data.user.id, level: data.user.level,
+    oneReviewAway,
     capturedAt: now.toISOString(),
     lessonsCompleted, reviewsCompleted, lessonsCompletedByType, reviewAnswersByType,
     passed: visible.filter(s => assignments.get(s.id)?.passed_at).length,

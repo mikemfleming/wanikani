@@ -2,8 +2,8 @@ import {readFile, writeFile, mkdir, rename} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
 import {WaniKaniClient} from '../src/api.js';
 import {snapshot, record} from '../src/forecast.js';
-const token = process.env.WANIKANI_API_TOKEN;
-if (!token) throw new Error('Set WANIKANI_API_TOKEN to a read-only WaniKani token.');
+const token = process.argv[2] || process.env.WANIKANI_API_TOKEN;
+if (!token) throw new Error('Pass a read-only token with npm run snapshot -- <token> or set WANIKANI_API_TOKEN.');
 const output = resolve(process.env.WANIKANI_PROGRESS_FILE || 'public/progress.json');
 const memory = new Map();
 const client = new WaniKaniClient(token, 'daily-script', {

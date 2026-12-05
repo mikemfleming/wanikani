@@ -59,3 +59,16 @@ test('keeps date-only legacy history alongside timestamped checks',()=>{
  const next={...entry('2026-11-23',4),capturedAt:'2026-11-23T06:00:00.000Z'};
  assert.equal(record([old],next).length,2);
 });
+test('lists only current-level kanji one review from first Guru in review order', () => {
+  const cases = [
+    {available_at: '2026-12-05T20:00:00Z'}, {available_at: '2026-12-05T10:00:00Z'},
+    {passed_at: '2026-12-01'}, {srs_stage: 3}, {hidden: true}, {level: 1},
+    {object: 'radical'}, {hidden_at: '2026-12-01'},
+  ];
+  const subjects = cases.map(({level = 2, object = 'kanji', hidden_at}, id) => ({
+    id, object, data: {level, hidden_at, characters: String(id), meanings: [{primary: true, meaning: 'Example'}]},
+  }));
+  const assignments = cases.map((fields, subject_id) => ({data: {subject_id, srs_stage: 4, ...fields}}));
+  const result = snapshot({user: {level: 2}, subjects, assignments});
+  assert.deepEqual(result.oneReviewAway.map(item => item.character), ['1', '0']);
+});
