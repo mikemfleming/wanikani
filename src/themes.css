@@ -9,7 +9,7 @@
 [data-theme="tokyo"] .heading{margin:24px 0}
 [data-theme="tokyo"] .heading h1{font-size:22px;font-weight:700;letter-spacing:0}
 [data-theme="tokyo"] .heading .eyebrow{font-size:10px;color:#555}
-[data-theme="tokyo"] p,[data-theme="tokyo"] footer,[data-theme="tokyo"] .section-title span,[data-theme="tokyo"] .count span,[data-theme="tokyo"] .progress span,[data-theme="tokyo"] .history>div>span:last-child{color:#484848}
+[data-theme="tokyo"] p,[data-theme="tokyo"] footer,[data-theme="tokyo"] .section-title span,[data-theme="tokyo"] .count span,[data-theme="tokyo"] .progress span,[data-theme="tokyo"] .history summary>span:last-child{color:#484848}
 [data-theme="tokyo"] .hero{border-radius:0;background:transparent;border-top:4px solid #131313;border-bottom:14px solid #ffd000;padding:28px 0 32px;align-items:center}
 [data-theme="tokyo"] .hero h2{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(36px,6vw,76px);font-weight:800;text-transform:uppercase;letter-spacing:-1px;margin:12px 0}
 .station-journey{display:flex;align-items:center;gap:22px;margin-bottom:20px}
@@ -43,7 +43,7 @@
 [data-theme="tokyo"] article>strong{font-size:22px;text-transform:uppercase}
 [data-theme="tokyo"] .next{background:#0656c7;color:white;padding:3px 6px;top:4px;right:0;font-weight:700}
 [data-theme="tokyo"] .history{border-top:3px solid #131313}
-[data-theme="tokyo"] .history>div{border-bottom:1px solid #ccc;font-variant-numeric:tabular-nums}
+[data-theme="tokyo"] .history>details{border-bottom:1px solid #ccc;font-variant-numeric:tabular-nums}
 [data-theme="tokyo"] footer{border-top:12px solid #ffd000;padding-top:20px}
 
 :root[data-theme="blog"]{font-family:Arial,Helvetica,sans-serif;color:#111;background:#afd4df url('./blog-mosaic.svg') repeat;background-size:384px 384px}
@@ -60,7 +60,7 @@
 [data-theme="blog"] .eyebrow{color:#555;font-size:10px;letter-spacing:1px}
 [data-theme="blog"] .hero{border:2px solid #222;border-radius:0;background:white;padding:24px;gap:20px}
 [data-theme="blog"] .hero h2{font-size:38px;font-weight:750;letter-spacing:-1px}
-[data-theme="blog"] p,[data-theme="blog"] .section-title span,[data-theme="blog"] .progress span,[data-theme="blog"] .count span,[data-theme="blog"] .history>div>span:last-child{color:#333}
+[data-theme="blog"] p,[data-theme="blog"] .section-title span,[data-theme="blog"] .progress span,[data-theme="blog"] .count span,[data-theme="blog"] .history summary>span:last-child{color:#333}
 [data-theme="blog"] .count{border-left:2px solid #222;padding-left:24px;min-width:140px}
 [data-theme="blog"] .count strong{font-size:62px;font-weight:750}
 [data-theme="blog"] .count span{text-align:center;line-height:1.4}
@@ -83,7 +83,7 @@
 [data-theme="blog"] .level{color:#303fa0;font-size:24px;font-weight:700;width:32px}
 [data-theme="blog"] article>strong{font-size:14px}
 [data-theme="blog"] .next{color:#303fa0;right:0}
-[data-theme="blog"] .history>div{border-color:#ccc}
+[data-theme="blog"] .history>details{border-color:#ccc}
 [data-theme="blog"] footer{border:2px solid #222;background:white;padding:22px;margin:16px 0 40px;color:#333}
 [data-theme="blog"] .error,[data-theme="blog"] main>p{background:white;padding:22px;border:2px solid #222;border-radius:0}
 
@@ -110,8 +110,8 @@
  [data-theme="blog"] .count span{text-align:left}
  [data-theme="blog"] article{flex-wrap:wrap}
  [data-theme="blog"] article>strong{width:100%;margin-left:48px}
- [data-theme="blog"] .history>div{flex-wrap:wrap;font-size:12px}
- [data-theme="blog"] .history>div>span:last-child{width:100%;text-align:left}
+ [data-theme="blog"] .history summary{flex-wrap:wrap;font-size:12px}
+ [data-theme="blog"] .history summary>span:last-child{width:100%;text-align:left}
 }
 
 :root[data-theme="anime"] {
@@ -159,11 +159,11 @@
 [data-theme="anime"] .section-title span,
 [data-theme="anime"] .count span,
 [data-theme="anime"] .progress span,
-[data-theme="anime"] .history>div>span:last-child { color: var(--anime-muted); }
+[data-theme="anime"] .history summary>span:last-child { color: var(--anime-muted); }
 [data-theme="anime"] .progress,
 [data-theme="anime"] .milestones,
 [data-theme="anime"] article,
-[data-theme="anime"] .history>div { border-color: var(--anime-border); }
+[data-theme="anime"] .history>details { border-color: var(--anime-border); }
 [data-theme="anime"] progress { accent-color: var(--anime-pink); }
 [data-theme="anime"] progress::-webkit-progress-bar { background: #473853; }
 [data-theme="anime"] progress::-webkit-progress-value { background: var(--anime-pink); }

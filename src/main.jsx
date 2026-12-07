@@ -12,6 +12,27 @@ const requestedTheme = new URLSearchParams(window.location.search).get('theme');
 const theme = ['tokyo', 'blog', 'anime'].includes(requestedTheme) ? requestedTheme : 'default';
 document.documentElement.dataset.theme = theme;
 const date = value => value ? new Date(value+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}) : 'Building your forecast';
+const recordedCount = value => Number.isFinite(value) ? value.toLocaleString() : 'Unavailable';
+
+function SnapshotEntry({snapshot, previous}) {
+ const current = snapshot.levels.find(level => level.level === snapshot.level);
+ const change = previous ? snapshot.passed - previous.passed : null;
+ return <details>
+   <summary>
+     <span className="history-date">{snapshotLabel(snapshot)}</span>
+     <strong>{snapshot.passed} kanji</strong>
+     <span>{change === null ? 'First recorded count' : `${change >= 0 ? '+' : ''}${change} since previous recorded day`}</span>
+   </summary>
+   <dl className="history-stats">
+     <div><dt>Level at capture</dt><dd>{snapshot.level}</dd></div>
+     {current && <div><dt>Kanji reached Guru at this level</dt><dd>{current.passed} / {Math.ceil(current.total * .9)} needed</dd></div>}
+     <div><dt>Lessons completed (total)</dt><dd>{recordedCount(snapshot.lessonsCompleted)}</dd></div>
+     <div><dt>Review answers (total)</dt><dd>{recordedCount(snapshot.reviewsCompleted)}</dd></div>
+     {Array.isArray(snapshot.oneReviewAway) && <div><dt>One review from Guru</dt><dd>{snapshot.oneReviewAway.length}</dd></div>}
+   </dl>
+ </details>;
+}
+
 function App(){
  const [history,setHistory]=useState([]),[busy,setBusy]=useState(true),[error,setError]=useState('');
  useEffect(()=>{
@@ -60,10 +81,9 @@ function App(){
  <section id="levels"><div className="section-title"><h3>Levels ahead</h3><span>Estimated at your recent pace</span></div>{prediction.milestones.length?<div className="milestones">{prediction.milestones.slice(0,6).map((m,i)=><article key={m.level}><span className="level">{theme==='tokyo'&&<small>K</small>}{String(m.level).padStart(2,'0')}</span><div><h3>Level {m.level}</h3><p>{m.remaining} more kanji across the intervening levels</p></div><strong>{m.date?date(m.date):'—'}</strong>{i===0&&<span className="next">NEXT</span>}</article>)}</div>:<p>No further levels to forecast.</p>}</section>
  <section id="snapshot-history" aria-labelledby="snapshot-history-title">
    <div className="section-title"><h3 id="snapshot-history-title">Snapshot history</h3><span>{displayed.length} recorded days</span></div>
-   <div className="history">{displayed.slice(-14).reverse().map((s,i)=><div key={snapshotKey(s)}>
-     <span>{snapshotLabel(s)}</span><strong>{s.passed} kanji</strong>
-     <span>{displayed.at(-i-2)?`${s.passed-displayed.at(-i-2).passed>=0?'+':''}${s.passed-displayed.at(-i-2).passed} since previous recorded day`:'First recorded count'}</span>
-   </div>)}</div>
+   <div className="history">{displayed.slice(-14).reverse().map((snapshot, index) =>
+     <SnapshotEntry key={snapshotKey(snapshot)} snapshot={snapshot} previous={displayed.at(-index-2)}/>
+   )}</div>
  </section>
  <footer>Last checked {snapshotLabel(latest)} · Pace uses up to 28 days of snapshots.<p>These are pace estimates, not guaranteed unlock dates. Each level requires 90% of its own kanji to reach Guru. Radical unlocks, review timing, and lesson choices can change your actual date. Kanji stay counted after reaching Guru, even if they later fall back to Apprentice.</p><p>Progress is collected by the daily workflow. This page only displays published snapshots.</p></footer></>}
  {!busy&&!error&&!latest&&<p>No daily snapshots have been published yet.</p>}{busy&&<p role="status">Loading published snapshots…</p>}{error&&<p className="error" role="alert">{error}</p>}</main>
