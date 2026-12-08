@@ -4,7 +4,7 @@ A single React view estimating when you will reach new WaniKani levels. The Vite
 
 ## Development
 
-Requires Node 20.19+ or 22.12+ and pnpm 11.
+Requires Node 24 or later and pnpm 11.
 
 ```sh
 pnpm install
