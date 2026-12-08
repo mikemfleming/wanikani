@@ -27,7 +27,7 @@ export function levelUps(history) {
 
 // Use calendar dates as axis coordinates so daylight saving changes don't shift points.
 export function chartTimeline(history, end = Date.now()) {
-  const lastDay = centralDay(end);
+  const lastDay = centralDay(end) - day;
   const span = 29 * day;
   const start = lastDay - span;
   const daily = [];

@@ -21,19 +21,20 @@ test('level markers exclude the starting baseline and repeated levels, and prese
  assert.deepEqual(levelUps([{level:5},{level:4}]),[]);
 });
 
-test('the 30-day timeline excludes older and future checks while preserving level-up context', () => {
+test('the 30-day timeline ends yesterday in Central time and preserves level-up context', () => {
   const history = [
     {date: '2026-10-31', level: 4},
     {date: '2026-11-01', level: 5},
     {capturedAt: '2026-11-02T05:59:00Z', level: 5},
     {capturedAt: '2026-11-02T06:01:00Z', level: 5},
     {capturedAt: '2026-11-30T22:00:00Z', level: 6},
+    {capturedAt: '2026-12-01T06:00:00Z', level: 7},
   ];
-  const end = Date.parse('2026-11-30T20:00:00Z');
+  const end = Date.parse('2026-12-01T06:01:00Z');
   const timeline = chartTimeline(history, end);
-  assert.deepEqual(timeline.history, history.slice(2, 4));
-  assert.deepEqual(timeline.positions, [0, 1 / 29]);
-  assert.deepEqual(timeline.markers, [{index: 0, snapshot: history[2]}]);
+  assert.deepEqual(timeline.history, history.slice(2, 5));
+  assert.deepEqual(timeline.positions, [0, 1 / 29, 1]);
+  assert.deepEqual(timeline.markers, [{index: 0, snapshot: history[2]}, {index: 2, snapshot: history[4]}]);
   assert.deepEqual(timeline.ticks.map(time => new Date(time).toISOString().slice(0, 10)),
     ['2026-11-01', '2026-11-16', '2026-11-30']);
   assert.deepEqual(chartTimeline(history, Date.parse('2027-02-01')).history, []);

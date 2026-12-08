@@ -124,7 +124,7 @@ export default function ProgressChart({history}) {
   if (!hasHistory) return null;
 
   return <section className="progress-timeline" aria-labelledby={`${id}-heading`}>
-    <div className="section-title"><h2 id={`${id}-heading`}>Last 30 days</h2><span>Latest snapshot per day · Central time</span></div>
+    <div className="section-title"><h2 id={`${id}-heading`}>Last 30 days</h2><span>Through {dateLabel.format(timeline.ticks.at(-1))} · Central time</span></div>
     {timeline.markers.length > 0 && <p className="chart-marker-note chart-note">Dashed lines mark the first snapshot at a higher level.</p>}
     <div className="chart-stack" ref={chartStack}>
       {metrics.map(metric => <ChartPanel key={metric.key} {...{metric, timeline, width}}/>)}
