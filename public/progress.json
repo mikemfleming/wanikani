@@ -19195,5 +19195,396 @@
         "passed": 0
       }
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "account": "f44eff52-efa2-4b31-b70d-9f0a8b860cdb",
+    "level": 5,
+    "oneReviewAway": [
+      {
+        "character": "麦",
+        "meaning": "Wheat",
+        "readings": [
+          "むぎ"
+        ],
+        "availableAt": "2026-12-08T17:00:00.000000Z"
+      },
+      {
+        "character": "林",
+        "meaning": "Forest",
+        "readings": [
+          "はやし"
+        ],
+        "availableAt": "2026-12-08T23:00:00.000000Z"
+      },
+      {
+        "character": "空",
+        "meaning": "Sky",
+        "readings": [
+          "くう"
+        ],
+        "availableAt": "2026-12-08T23:00:00.000000Z"
+      },
+      {
+        "character": "会",
+        "meaning": "Meet",
+        "readings": [
+          "かい"
+        ],
+        "availableAt": "2026-12-09T00:00:00.000000Z"
+      },
+      {
+        "character": "作",
+        "meaning": "Make",
+        "readings": [
+          "さく"
+        ],
+        "availableAt": "2026-12-09T00:00:00.000000Z"
+      },
+      {
+        "character": "里",
+        "meaning": "Hometown",
+        "readings": [
+          "さと"
+        ],
+        "availableAt": "2026-12-09T00:00:00.000000Z"
+      },
+      {
+        "character": "羽",
+        "meaning": "Feather",
+        "readings": [
+          "はね"
+        ],
+        "availableAt": "2026-12-10T14:00:00.000000Z"
+      },
+      {
+        "character": "走",
+        "meaning": "Run",
+        "readings": [
+          "そう"
+        ],
+        "availableAt": "2026-12-10T14:00:00.000000Z"
+      }
+    ],
+    "capturedAt": "2026-12-08T21:18:33.946Z",
+    "lessonsCompleted": 703,
+    "reviewsCompleted": 12645,
+    "lessonsCompletedByType": {
+      "radical": 151,
+      "kanji": 168,
+      "vocabulary": 363,
+      "kana_vocabulary": 21,
+      "unknown": 0
+    },
+    "reviewAnswersByType": {
+      "radical": 2402,
+      "kanji": 3075,
+      "vocabulary": 6868,
+      "kana_vocabulary": 300,
+      "unknown": 0
+    },
+    "passed": 153,
+    "levels": [
+      {
+        "level": 1,
+        "total": 18,
+        "passed": 18
+      },
+      {
+        "level": 2,
+        "total": 35,
+        "passed": 35
+      },
+      {
+        "level": 3,
+        "total": 30,
+        "passed": 30
+      },
+      {
+        "level": 4,
+        "total": 40,
+        "passed": 40
+      },
+      {
+        "level": 5,
+        "total": 46,
+        "passed": 30
+      },
+      {
+        "level": 6,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 7,
+        "total": 37,
+        "passed": 0
+      },
+      {
+        "level": 8,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 9,
+        "total": 41,
+        "passed": 0
+      },
+      {
+        "level": 10,
+        "total": 43,
+        "passed": 0
+      },
+      {
+        "level": 11,
+        "total": 39,
+        "passed": 0
+      },
+      {
+        "level": 12,
+        "total": 40,
+        "passed": 0
+      },
+      {
+        "level": 13,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 14,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 15,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 16,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 17,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 18,
+        "total": 31,
+        "passed": 0
+      },
+      {
+        "level": 19,
+        "total": 32,
+        "passed": 0
+      },
+      {
+        "level": 20,
+        "total": 32,
+        "passed": 0
+      },
+      {
+        "level": 21,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 22,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 23,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 24,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 25,
+        "total": 37,
+        "passed": 0
+      },
+      {
+        "level": 26,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 27,
+        "total": 28,
+        "passed": 0
+      },
+      {
+        "level": 28,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 29,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 30,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 31,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 32,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 33,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 34,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 35,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 36,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 37,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 38,
+        "total": 37,
+        "passed": 0
+      },
+      {
+        "level": 39,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 40,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 41,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 42,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 43,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 44,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 45,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 46,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 47,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 48,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 49,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 50,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 51,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 52,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 53,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 54,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 55,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 56,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 57,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 58,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 59,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 60,
+        "total": 33,
+        "passed": 0
+      }
+    ]
   }
 ]
