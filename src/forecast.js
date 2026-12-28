@@ -30,10 +30,26 @@ export function snapshot(data, now = new Date()) {
     reviewsCompleted += answers;
     reviewAnswersByType[subjectBucket(reviewAnswersByType, statistic.subject_type)] += answers;
   }
+  // Store timing only, without assignment IDs or individual answer records.
+  const guruQueue = [];
+  const intervals = data.user.level <= 2 ? [2, 4, 8, 23] : [4, 8, 23, 47];
+  const hoursAfter = stage => intervals.slice(stage).reduce((sum, h) => sum + h, 0);
   const oneReviewAway = [];
   for (const {id, data: subject} of visible) {
     const assignment = assignments.get(id);
-    if (subject.level !== data.user.level || assignment?.srs_stage !== 4 || assignment.passed_at) continue;
+    if (subject.level !== data.user.level || assignment?.passed_at) continue;
+    const stage = assignment?.srs_stage || 0;
+    let due = Date.parse(assignment?.available_at) || now.getTime();
+    if (!stage && !assignment?.unlocked_at) {
+      for (const component of subject.component_subject_ids || []) {
+        const radical = assignments.get(component);
+        if (radical?.passed_at) continue;
+        const ready = Math.max(now.getTime(), Date.parse(radical?.available_at) || 0);
+        due = Math.max(due, ready + hoursAfter(radical?.srs_stage || 0) * 3600000);
+      }
+    }
+    guruQueue.push({due, hours: hoursAfter(stage), reviews: 4-stage, lesson: !stage});
+    if (stage !== 4) continue;
     oneReviewAway.push({
       character: subject.characters,
       meaning: subject.meanings.find(meaning => meaning.primary)?.meaning,
@@ -43,7 +59,9 @@ export function snapshot(data, now = new Date()) {
   }
   oneReviewAway.sort((a, b) => (Date.parse(a.availableAt) || Infinity) - (Date.parse(b.availableAt) || Infinity));
   return { date: now.toISOString().slice(0, 10), account: data.user.id, level: data.user.level,
-    oneReviewAway,
+    oneReviewAway, guruQueue,
+    kanjiIncorrect: data.statistics?.reduce((sum, {data: s}) => s.subject_type === 'kanji'
+      ? sum + (s.meaning_incorrect || 0) + (s.reading_incorrect || 0) : sum, 0),
     capturedAt: now.toISOString(),
     lessonsCompleted, reviewsCompleted, lessonsCompletedByType, reviewAnswersByType,
     passed: visible.filter(s => assignments.get(s.id)?.passed_at).length,

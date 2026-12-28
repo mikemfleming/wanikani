@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "snapshot": "node scripts/snapshot.mjs"
+    "snapshot": "node scripts/snapshot.mjs",
+    "backtest": "node scripts/backtest.mjs"
   },
   "dependencies": {
     "vite": "^7.1.0",

@@ -1,7 +1,9 @@
 import {readFile, writeFile, mkdir, rename} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
 import {WaniKaniClient} from '../src/api.js';
-import {snapshot, record} from '../src/forecast.js';
+import {dailySnapshots} from '../src/snapshot-days.js';
+import {hybridForecast} from '../src/hybrid.js';
+import {snapshot, record, forecast} from '../src/forecast.js';
 const token = process.argv[2] || process.env.WANIKANI_API_TOKEN;
 if (!token) throw new Error('Pass a read-only token with npm run snapshot -- <token> or set WANIKANI_API_TOKEN.');
 const output = resolve(process.env.WANIKANI_PROGRESS_FILE || 'public/progress.json');
@@ -20,6 +22,11 @@ const data = await client.forecast();
 data.statistics = (await client.resource('review_statistics', true)).value;
 if(history.some(s => s.account !== data.user.id)) throw new Error('Snapshot file belongs to a different account. Choose another output file.');
 const next=record(history,snapshot(data));
+const daily = dailySnapshots(next).map(([, entry]) => entry);
+next.at(-1).predictions = {
+  baseline: forecast(daily).milestones[0]?.date ?? null,
+  hybrid: hybridForecast(daily).milestones[0] ?? null,
+};
 await mkdir(dirname(output),{recursive:true});
 await writeFile(output+'.tmp',JSON.stringify(next,null,2)+'\n',{mode:0o600});
 await rename(output+'.tmp',output);

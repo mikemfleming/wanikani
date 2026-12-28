@@ -40,14 +40,21 @@ When you omit the argument, `npm run snapshot` reads `WANIKANI_API_TOKEN` from t
 
 ## Calculation
 
-Counts visible kanji assignments with `passed_at` set: kanji that have reached Guru at least once, including later stages and subsequent demotions. Vocabulary and radicals are excluded. Each level needs `ceil(0.9 × visible kanji on that level)` passes. Estimates sum the remaining thresholds of the current and intervening levels and divide by the observed increase in total passed kanji per elapsed day over up to 28 days.
+Counts visible kanji assignments with `passed_at` set: kanji that have reached Guru at least once, including later stages and subsequent demotions. Vocabulary and radicals are excluded. Each level needs `ceil(0.9 × visible kanji on that level)` passes. The original baseline divides the outstanding thresholds by the increase in all passed kanji per day over up to 28 days.
 
-At least two distinct snapshot times and positive growth are required to estimate a date. These are pace estimates, not an SRS simulation: radical unlocks, review schedules, and lesson choices affect actual dates. Old-level kanji can overstate progress toward new levels. A lower level or passed count starts a new history series to avoid using pre-reset pace. No past snapshots are fabricated.
+The hybrid averages available estimates from current-level progress (with seven days of baseline pace as a prior), the last five fully observed level durations, and scheduled reviews. A newly observed level gets a 3.5-day startup allowance that decreases with time until its first pass. The schedule estimates when enough kanji can reach Guru, accounting for radical prerequisites, lesson pace, inactive review days and recent kanji answer errors. It uses approximate Apprentice intervals and assumes immediate lessons when lesson history is sparse. The displayed window uses the larger of 20% of the estimate, one day, or the disagreement between estimates. It has no calibrated probability. Later levels use historical durations and baseline pace.
+
+New public snapshots also include per-item timing estimates, remaining review counts, lesson flags, a cumulative kanji incorrect-answer count and both next-level forecasts. Legacy snapshots use available signals only. A decrease in level or passed count resets history.
+
+### Backtesting
+
+Run `npm run backtest` or `npm run backtest -- path/to/progress.json --daily`. The replay uses the last snapshot of each Central day, passes only history through that day to each model, and scores against the first day the target level was observed. Use `--saved` to compare forecasts recorded at collection time instead of replaying today's code. Only paired predictions with observed outcomes are scored. MAE is mean absolute error in days, negative bias means early, and withinOne counts dates within one day. Daily predictions for the same level share one outcome.
 
 ## Source
 
 - `src/main.jsx`, `src/style.css`: read-only forecast view.
-- `src/forecast.js`: counts, snapshots, forecasts.
+- `src/forecast.js`: counts, snapshots, baseline forecast.
+- `src/hybrid.js`, `scripts/backtest.mjs`: hybrid forecast and daily comparison.
 - `src/api.js`, `src/storage.js`: API client and legacy storage utilities (not imported by the frontend).
 - `scripts/snapshot.mjs`: daily collector.
 - `.github/workflows/snapshot.yml`: daily scheduling.
