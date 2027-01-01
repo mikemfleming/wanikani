@@ -48016,5 +48016,557 @@
         ]
       }
     }
+  },
+  {
+    "date": "2027-01-01",
+    "account": "f44eff52-efa2-4b31-b70d-9f0a8b860cdb",
+    "level": 6,
+    "oneReviewAway": [
+      {
+        "character": "向",
+        "meaning": "Yonder",
+        "readings": [
+          "こう"
+        ],
+        "availableAt": "2026-12-31T11:00:00.000000Z"
+      },
+      {
+        "character": "東",
+        "meaning": "East",
+        "readings": [
+          "ひがし"
+        ],
+        "availableAt": "2026-12-31T11:00:00.000000Z"
+      },
+      {
+        "character": "化",
+        "meaning": "Change",
+        "readings": [
+          "か"
+        ],
+        "availableAt": "2027-01-03T15:00:00.000000Z"
+      },
+      {
+        "character": "歩",
+        "meaning": "Walk",
+        "readings": [
+          "ほ"
+        ],
+        "availableAt": "2027-01-03T15:00:00.000000Z"
+      },
+      {
+        "character": "思",
+        "meaning": "Think",
+        "readings": [
+          "おも"
+        ],
+        "availableAt": "2027-01-03T15:00:00.000000Z"
+      },
+      {
+        "character": "海",
+        "meaning": "Sea",
+        "readings": [
+          "かい"
+        ],
+        "availableAt": "2027-01-03T15:00:00.000000Z"
+      }
+    ],
+    "guruQueue": [
+      {
+        "due": 1798988400000,
+        "hours": 0,
+        "reviews": 0,
+        "lesson": false
+      },
+      {
+        "due": 1798714800000,
+        "hours": 0,
+        "reviews": 0,
+        "lesson": false
+      },
+      {
+        "due": 1798574400000,
+        "hours": 70,
+        "reviews": 2,
+        "lesson": false
+      },
+      {
+        "due": 1798823795152,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798848000000,
+        "hours": 70,
+        "reviews": 2,
+        "lesson": false
+      },
+      {
+        "due": 1798988400000,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798988400000,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798567200000,
+        "hours": 78,
+        "reviews": 3,
+        "lesson": false
+      },
+      {
+        "due": 1798823795152,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798992995152,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798714800000,
+        "hours": 0,
+        "reviews": 0,
+        "lesson": false
+      },
+      {
+        "due": 1798988400000,
+        "hours": 0,
+        "reviews": 0,
+        "lesson": false
+      },
+      {
+        "due": 1798823795152,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798599600000,
+        "hours": 78,
+        "reviews": 3,
+        "lesson": false
+      },
+      {
+        "due": 1798988400000,
+        "hours": 0,
+        "reviews": 0,
+        "lesson": false
+      },
+      {
+        "due": 1798833600000,
+        "hours": 78,
+        "reviews": 3,
+        "lesson": false
+      },
+      {
+        "due": 1798823795152,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798988400000,
+        "hours": 0,
+        "reviews": 0,
+        "lesson": false
+      },
+      {
+        "due": 1798992995152,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1799071200000,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798823795152,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798988400000,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798671600000,
+        "hours": 70,
+        "reviews": 2,
+        "lesson": false
+      },
+      {
+        "due": 1799071200000,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798823795152,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798988400000,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      },
+      {
+        "due": 1798823795152,
+        "hours": 82,
+        "reviews": 4,
+        "lesson": true
+      }
+    ],
+    "kanjiIncorrect": 335,
+    "capturedAt": "2027-01-01T17:16:35.152Z",
+    "lessonsCompleted": 848,
+    "reviewsCompleted": 16321,
+    "lessonsCompletedByType": {
+      "radical": 172,
+      "kanji": 190,
+      "vocabulary": 458,
+      "kana_vocabulary": 28,
+      "unknown": 0
+    },
+    "reviewAnswersByType": {
+      "radical": 2784,
+      "kanji": 3739,
+      "vocabulary": 9388,
+      "kana_vocabulary": 410,
+      "unknown": 0
+    },
+    "passed": 178,
+    "levels": [
+      {
+        "level": 1,
+        "total": 18,
+        "passed": 18
+      },
+      {
+        "level": 2,
+        "total": 35,
+        "passed": 35
+      },
+      {
+        "level": 3,
+        "total": 30,
+        "passed": 30
+      },
+      {
+        "level": 4,
+        "total": 40,
+        "passed": 40
+      },
+      {
+        "level": 5,
+        "total": 46,
+        "passed": 46
+      },
+      {
+        "level": 6,
+        "total": 36,
+        "passed": 9
+      },
+      {
+        "level": 7,
+        "total": 37,
+        "passed": 0
+      },
+      {
+        "level": 8,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 9,
+        "total": 41,
+        "passed": 0
+      },
+      {
+        "level": 10,
+        "total": 43,
+        "passed": 0
+      },
+      {
+        "level": 11,
+        "total": 39,
+        "passed": 0
+      },
+      {
+        "level": 12,
+        "total": 40,
+        "passed": 0
+      },
+      {
+        "level": 13,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 14,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 15,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 16,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 17,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 18,
+        "total": 31,
+        "passed": 0
+      },
+      {
+        "level": 19,
+        "total": 32,
+        "passed": 0
+      },
+      {
+        "level": 20,
+        "total": 32,
+        "passed": 0
+      },
+      {
+        "level": 21,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 22,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 23,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 24,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 25,
+        "total": 37,
+        "passed": 0
+      },
+      {
+        "level": 26,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 27,
+        "total": 28,
+        "passed": 0
+      },
+      {
+        "level": 28,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 29,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 30,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 31,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 32,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 33,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 34,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 35,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 36,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 37,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 38,
+        "total": 37,
+        "passed": 0
+      },
+      {
+        "level": 39,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 40,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 41,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 42,
+        "total": 33,
+        "passed": 0
+      },
+      {
+        "level": 43,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 44,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 45,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 46,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 47,
+        "total": 38,
+        "passed": 0
+      },
+      {
+        "level": 48,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 49,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 50,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 51,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 52,
+        "total": 36,
+        "passed": 0
+      },
+      {
+        "level": 53,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 54,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 55,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 56,
+        "total": 35,
+        "passed": 0
+      },
+      {
+        "level": 57,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 58,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 59,
+        "total": 34,
+        "passed": 0
+      },
+      {
+        "level": 60,
+        "total": 33,
+        "passed": 0
+      }
+    ],
+    "predictions": {
+      "baseline": "2027-01-20",
+      "hybrid": {
+        "level": 7,
+        "remaining": 24,
+        "date": "2027-01-19",
+        "range": [
+          "2027-01-07",
+          "2027-01-31"
+        ]
+      }
+    }
   }
 ]
